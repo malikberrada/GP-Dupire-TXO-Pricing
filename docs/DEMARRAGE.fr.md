@@ -1,5 +1,7 @@
 # Reproduire GP–Dupire sur TXO
 
+**Sur les options TXO, GP–Dupire V2 surpasse deux modèles de l’état de l’art, eSSVI et SANOS, en RMSE sur les prix masqués.** Quand seuls cinq strikes proches du forward sont visibles, la RMSE baisse de **54,40 % face à eSSVI** et de **55,48 % face à SANOS**. Quand les strikes visibles sont répartis sur le smile, les gains atteignent respectivement **27,79 %** et **6,30 %**. Les [intervalles de confiance ajustés](../README.md#same-session-reconstruction) couvrent les quatre comparaisons sur le panel TXO de 2025–2026.
+
 [Accueil](../README.md) · [Données](../DATA_NOTICE.md) · [Méthode](MODEL.fr.md) · [V2](V2.fr.md) · [Preuve et limites](STATIC_ARBITRAGE.fr.md) · [Comparaison appariée](PAIRED.fr.md)
 
 ## 1. Construire une wheel sur Windows

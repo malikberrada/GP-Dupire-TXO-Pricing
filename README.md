@@ -1,6 +1,8 @@
 # GP–Dupire · TXO option pricing
 
-**How much of an option smile can be recovered from a handful of quotes?** This repository fits a Gaussian process (GP) to visible Taiwan index options, projects the resulting prices onto convex-ordered probability laws and derives a Dupire local volatility surface. It tests the prices of withheld strikes against a raw GP, SVI, eSSVI, SANOS and the [original regime model](https://doi.org/10.2139/ssrn.7761918).
+**GP–Dupire V2 outperforms two state-of-the-art benchmarks, eSSVI and SANOS, on held-out TXO strikes under both sampling protocols.** With only five strikes visible near the forward, V2 reduces pricing RMSE by **54.40% versus eSSVI** and **55.48% versus SANOS**. [See the results and confidence intervals](#same-session-reconstruction).
+
+The model fits a Gaussian process (GP) to visible Taiwan index option quotes, projects prices onto convex-ordered probability laws and derives a Dupire local volatility surface. The study also compares V2 with a raw GP, SVI and the [original regime model](https://doi.org/10.2139/ssrn.7761918).
 
 [Guide en français](docs/DEMARRAGE.fr.md) · [Methods](docs/METHOD.md) · [Linux validation](docs/VALIDATION.md) · [Reproduction guide](docs/REPRODUCIBILITY.md) · [Reference outputs](reference/README.md) · [Data and attribution](DATA_NOTICE.md)
 
@@ -53,6 +55,15 @@ The monthly test spans **2 January 2025 to 22 December 2026**. Errors are in ind
 | Initial Dupire projection | 9.6623 | 26.7436 |
 | eSSVI | 13.3415 | 49.3836 |
 | SANOS | 10.2815 | 50.5824 |
+
+**RMSE reduction against each benchmark** on the same held-out contracts, with adjusted confidence intervals in brackets.
+
+| Benchmark | Distributed | Sparse |
+|---|---:|---:|
+| [eSSVI](https://www.risk.net/journal-of-computational-finance/6555351/the-extended-ssvi-volatility-surface) | 27.79% [15.93%, 43.13%] | 54.40% [41.37%, 61.85%] |
+| [SANOS](https://arxiv.org/abs/2601.11209) | 6.30% [3.68%, 10.61%] | 55.48% [45.69%, 65.27%] |
+
+The [paired bootstrap](research/audit/controle.py) uses 12,000 draws of 20-date blocks with a Bonferroni adjustment targeting 95% simultaneous coverage across these four comparisons. All four lower bounds also remain positive with 10- and 40-date blocks. To reproduce the table, run `python reproduce.py verify --out runs/audit` in a fresh output directory and select `block=20` in `runs/audit/comparateurs.csv`.
 
 The sparse reduction versus the raw GP is **15.80%** (paired 95% interval **3.42% to 30.21%**). The distributed reduction is **0.25%** (−0.39% to 0.75%). The latter interval includes zero. The V2 projection removes the 49 distributed and 13 sparse convexity violations seen in the raw GP on the tested triples. [Scores and ablations](reference/windows/01cu-1/v2/) · [Comparator prices](reference/comparators/etude/)
 

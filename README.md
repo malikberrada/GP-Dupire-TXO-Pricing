@@ -1,8 +1,8 @@
 # GP–Dupire · TXO option pricing
 
-**GP–Dupire V2 outperforms two state-of-the-art benchmarks, eSSVI and SANOS, on held-out TXO strikes under both sampling protocols.** With only five strikes visible near the forward, V2 reduces pricing RMSE by **54.40% versus eSSVI** and **55.48% versus SANOS**. [See the results and confidence intervals](#same-session-reconstruction).
+GP–Dupire V2 estimates a local volatility surface from a subset of Taiwan index option (TXO) quotes. It fits a Gaussian process (GP) to the visible quotes, projects prices onto convex-ordered probability laws and applies Dupire’s formula.
 
-The model fits a Gaussian process (GP) to visible Taiwan index option quotes, projects prices onto convex-ordered probability laws and derives a Dupire local volatility surface. The study also compares V2 with a raw GP, SVI and the [original regime model](https://doi.org/10.2139/ssrn.7761918).
+The study compares prices at [held-out strikes](#same-session-reconstruction) with those from a raw GP, SVI, eSSVI, SANOS and the [original regime model](https://doi.org/10.2139/ssrn.7761918).
 
 [Guide en français](docs/DEMARRAGE.fr.md) · [Methods](docs/METHOD.md) · [Linux validation](docs/VALIDATION.md) · [Reproduction guide](docs/REPRODUCIBILITY.md) · [Reference outputs](reference/README.md) · [Data and attribution](DATA_NOTICE.md)
 
@@ -47,6 +47,8 @@ To resume, repeat the same fit command with `--resume`. Keep the original parame
 The monthly test spans **2 January 2025 to 22 December 2026**. Errors are in index points against quote midpoints. Distributed sampling exposes strikes across the smile. Sparse sampling exposes five near the forward. The two masks overlap, so their RMSEs stay separate.
 
 ### Same-session reconstruction
+
+**GP–Dupire V2 outperforms two state-of-the-art benchmarks, eSSVI and SANOS, on held-out TXO strikes under both sampling protocols.** With only five strikes visible near the forward, V2 reduces pricing RMSE by **54.40% versus eSSVI** and **55.48% versus SANOS**.
 
 | Windows V2 and comparison fits | Distributed · 32,674 | Sparse · 38,300 |
 |---|---:|---:|

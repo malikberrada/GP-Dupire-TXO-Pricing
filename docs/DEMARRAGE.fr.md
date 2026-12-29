@@ -1,6 +1,6 @@
 # Reproduire GP–Dupire sur TXO
 
-**Sur les options TXO, GP–Dupire V2 surpasse deux modèles de l’état de l’art, eSSVI et SANOS, en RMSE sur les prix masqués.** Quand seuls cinq strikes proches du forward sont visibles, la RMSE baisse de **54,40 % face à eSSVI** et de **55,48 % face à SANOS**. Quand les strikes visibles sont répartis sur le smile, les gains atteignent respectivement **27,79 %** et **6,30 %**. Les [intervalles de confiance ajustés](../README.md#same-session-reconstruction) couvrent les quatre comparaisons sur le panel TXO de 2025–2026.
+GP–Dupire V2 estime une surface de volatilité locale à partir d’une partie des cotations d’options sur indice taïwanais (TXO). Ce guide explique comment installer la bibliothèque, reproduire les estimations et vérifier les prix sur les strikes masqués.
 
 [Accueil](../README.md) · [Données](../DATA_NOTICE.md) · [Méthode](MODEL.fr.md) · [V2](V2.fr.md) · [Preuve et limites](STATIC_ARBITRAGE.fr.md) · [Comparaison appariée](PAIRED.fr.md)
 
@@ -48,6 +48,8 @@ Choisis un répertoire de sortie inédit ou omets `--out` pour un contrôle temp
 Après une interruption du calcul, relance la même commande avec `--resume`. Les empreintes des étapes achevées sont vérifiées. Une étape inachevée peut être reprise au dernier point de contrôle ou recommencée. Conserve les fichiers de travail jusqu’à la fin et utilise une sortie différente pour chaque configuration.
 
 ## 4. Lire les résultats
+
+**Sur les options TXO, GP–Dupire V2 surpasse deux modèles de l’état de l’art, eSSVI et SANOS, en RMSE sur les prix masqués.** Quand seuls cinq strikes proches du forward sont visibles, la RMSE baisse de **54,40 % face à eSSVI** et de **55,48 % face à SANOS**. Quand les strikes visibles sont répartis sur le smile, les gains atteignent respectivement **27,79 %** et **6,30 %**. Les [intervalles de confiance ajustés](../README.md#same-session-reconstruction) couvrent les quatre comparaisons sur le panel TXO de 2025–2026.
 
 | Fichier sous `runs/full` | Lecture |
 |---|---|

@@ -1,0 +1,34 @@
+{
+  "p2_shared_carry": {
+    "forward": 49777.61547371733,
+    "discount": 0.9996942028985507
+  },
+  "five_train_only": {
+    "forward": 49777.78473091364,
+    "discount": 0.99875
+  },
+  "distributed_train_only": {
+    "forward": 49776.07057673578,
+    "discount": 0.9997443525615167
+  },
+  "distributed_offset_0": {
+    "forward": 49777.99781886972,
+    "discount": 1.0000211764705882
+  },
+  "distributed_offset_1": {
+    "forward": 49778.1004820526,
+    "discount": 0.9998261858349577
+  },
+  "distributed_offset_3": {
+    "forward": 49777.566003135624,
+    "discount": 0.9998127921154237
+  },
+  "distributed_offset_4": {
+    "forward": 49777.53163589978,
+    "discount": 0.9993977743271222
+  },
+  "nov": {
+    "forward": 43073.82869692533,
+    "discount": 1.0044117647058823
+  }
+}

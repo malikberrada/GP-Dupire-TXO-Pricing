@@ -1,0 +1,12 @@
+{
+  "source": "JCF 1 / TXO / monthly test",
+  "platform": "Linux CPU",
+  "source_sha256": "40ef046912101a4fdfaa934bd50fb9a1e3e89fce2acb96969edd2e477bb57aa0",
+  "extraction": "Restricted to market keys, quotes, carry, eSSVI and SANOS columns. Gzip re-encoded.",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "quadprog": "0.1.14"
+  }
+}

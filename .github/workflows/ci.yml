@@ -1,0 +1,39 @@
+name: Replication checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    name: CPU / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONUTF8: '1'
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: constraints-py312.txt
+      - name: Build the C++17 wheel and install it
+        run: python -m pip install -c constraints-py312.txt ".[bench,test]"
+      - run: python -m pip check
+      - run: python -m pytest -q
+      - run: python examples/price.py
+      - run: python reproduce.py verify
+      - run: python scripts/plot_matched.py --check
+      - run: git diff --exit-code

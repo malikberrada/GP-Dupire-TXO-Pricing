@@ -1,0 +1,19 @@
+{
+ "ajustements.json.gz": "ddeffb9abd4d3421d40352185ee6a4644e06a48b6e9963cab7661500ea016fb1",
+ "autres_tests.csv": "96cd3bd5c100fea234eb408d0e59412b8e20c2f2c7305aa35d7d17490ecedfd4",
+ "bilan.json": "9ea9b5f58864dc76bbe631b0efa42798e6a0e457bb1a92543e1e216d9baf7e7d",
+ "calibrations.csv": "9fca1de48d048aba464a349ce2b6bda1cdae9af203f1312f26b7b5448862c543",
+ "carnets.csv": "e5b3dceaa0ed30d66a2a4e909f9af985232a801b710ab85c989f402a9b28c5c0",
+ "couverture.csv": "0a736b03366d4f20d9b04ad6f84aa17d7f9bf89f2a0036499d8499d5406feaeb",
+ "ecarts_refit.csv": "e3928fc729c7063ef421a2ac81281d361265f62856436e02afd019a70d62e3ef",
+ "intervalles.csv": "a7c088e11a14d9bcfc0439501b5b160f04ea4068aae34ccd49c4f24791808a41",
+ "paires.csv": "d7944d3b149afcf30a665bb98e05eab8ed60e964fc7501fad7860cc861e63694",
+ "papier.csv": "2ae5788ca78eeb4597e4f0c9df8f17075820ea5beab14d920345714f7c7b2099",
+ "par_date.csv": "80e4f974d215e4504389ca83c5bbeb3e348d836849bd83fd0dd2c2b230197add",
+ "plis_rejetes.csv": "72de5159568909e6b0a4db4faa627db7a2bb7908236cc10a273f5568cbafd329",
+ "prix.csv.gz": "30cafaa10803405a6a5d3f974ea7e6607b253714d495cee85ee862c3dea3d781",
+ "robustesse.csv": "bc2f843d3188954580fe238ad8cadd0f7eda97c19662e2d12a5d4e56787e20ba",
+ "scores.csv": "c382f9350278cfc67979bb5edebfa9f4f5193b43abbad0633fd94ca24030e96f",
+ "session.json": "6daf4ab2dd09cc26a63ee1b25c1e5854c2b793e77df05cda68f6c5631713d23d",
+ "temporel.csv": "236cfbadaa5bda6a79caac7bcbca2f7c7c0bfa8d1df14552196f2392d5e0aa46"
+}

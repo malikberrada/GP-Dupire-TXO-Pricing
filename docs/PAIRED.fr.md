@@ -1,0 +1,48 @@
+# Définition et limites de la comparaison JCF 4
+
+## Ce qui reste fixe
+
+La commande repart des 499 017 lignes TXO installées par Better Dupire Regime 1.0.0. Elle applique `monthly` et `split` de la bibliothèque, puis contrôle les clés et les cotations avec la table mensuelle du passage JCF 3. Une clé de test est le quintuplet (protocole, date, jours résiduels, strike, sens). Les deux protocoles se recouvrent. Les 70 974 lignes correspondent à 42 949 cotations distinctes hors protocole. Le calcul garde deux scores séparés et ne suppose aucune indépendance entre les strikes d’une même séance. Les filtres d’éligibilité initiaux des options évaluées restent ceux du benchmark.
+
+Le code du moteur à régimes embarqué vient du patch JCF 3. `research/benchmark/origin/terminal.py` correspond au moteur du supplément de l’auteur pour [SSRN 7761918](https://doi.org/10.2139/ssrn.7761918), rejeu Windows `windows-20261123T004757423667Z`. Le contrôle d’empreinte couvre la loi terminale, la sélection et le portage, les composantes de Bass, la décomposition, le filtre, le module des épisodes et l’interface JCF 3. Les composants extraits et leur licence sont dans `research/benchmark/origin`. Voir `DATA_NOTICE.md` pour les données. Les scripts de préparation des nouvelles grilles et de comparaison sont propres à cette extension.
+
+À chaque calibration, le portage est estimé par les intervalles de parité des paires observées. Le moteur ajuste sa loi sur les atomes d’origine. Il recherche les intensités 0, 0,5, 1, 1,5 et 2, en retirant une paire puis en réestimant la courbe à chaque pli. La sélection exige tous les plis. Comme un pli doit conserver au moins deux strikes, il faut au moins trois paires avant validation. En cas d’échec numérique, la reprise JCF 3 tente le même problème d’entropie relative dans une base affine par morceaux. Aucun élargissement des fourchettes et aucune suppression de pli après sélection. La parité sert à exploiter des fourchettes déjà présentes et à vérifier les prix du filtre. Elle ne crée aucune cotation de calibration.
+
+## Optimiser le nombre de carnets du jour
+
+Pour chaque carnet, on écarte simultanément les deux jambes de tous les strikes évalués dans son protocole. On recherche une grille dans l’ordre suivant. Le premier ajustement conforme est conservé. À chaque étape la décision repose sur les cotations autorisées, les identifiants et la faisabilité. La cible numérique du test reste hors du calcul des ajustements.
+
+| Route | Règle | Carnets | Prix |
+|---|---|---:|---:|
+| `strict` | Tous les strikes visibles ont deux jambes réelles. La sélection initiale réussit. | 833 | 40 661 |
+| `visible` | Toutes les paires complètes parmi les strikes visibles du masque initial. | 407 | 27 098 |
+| `subset` | Sous-ensemble admissible des paires visibles après échec de la grille précédente. | 7 | 359 |
+| `expanded` | La grille comporte aussi des strikes du jour hors du masque initial et hors des cibles. | 45 | 1 903 |
+| `temporal` | Paires d’une séance antérieure de même échéance et filtre du modèle original. | 19 | 840 |
+| `temporal_split` | Deux groupes de cibles pour un carnet, sans recouvrement des cibles prédites dans les deux groupes. | 1 | 113 |
+
+Pour les quatre carnets où toutes les jambes sont disponibles mais la sélection échoue, `plis_rejetes.csv` consigne les motifs et les cinq intensités. L’intensité est réestimée après changement de grille. La grille initiale conserve son statut d’échec.
+
+Après échec du jeu de paires disponibles, la recherche essaie des ensembles de cinq, quatre puis trois paires, en respectant le nombre de strikes visibles initial. Elle retient neuf candidats, en privilégiant les strikes déjà visibles, complétés au besoin par les deux mieux classés de part et d’autre du forward. Le coût individuel est la somme des deux spreads et de l’écart absolu entre la différence des milieux call et put et F − K, divisée par F, plus 0,20 × |K/F − 1|. À taille donnée on privilégie le recouvrement du masque, puis l’encadrement du forward, puis le coût moyen augmenté de 0,0003 × F / (Kmax − Kmin). On essaie au plus les seize premières grilles par taille et par recherche, avec départage par strikes. Cette heuristique vise la couverture. Elle ne garantit aucune optimalité de la RMSE.
+
+**Borne de couverture.** Pour le carnet i, soit Aᵢ le nombre de strikes disposant des deux cotations du jour après exclusion des cibles. Toute solution respectant ces exclusions, la validation et la même échéance vérifie N(jour) ≤ somme des indicatrices Aᵢ ≥ 3. Vingt carnets ont Aᵢ inférieur à 3. Le contrôle recompte Aᵢ depuis les lignes brutes et constate une solution pour chacun des 1 292 autres carnets. La borne est donc atteinte pour cet extrait et ces règles. Elle ne vaut pas pour toutes les archives de la bourse. Le 6 novembre 2026, l’extrait n’a même aucune paire complète pour le 20 janvier 2027.
+
+## Valorisation temporelle des 953 lignes restantes
+
+La recherche remonte au maximum 31 jours calendaires, du plus récent au plus ancien, en restant sur la même échéance. Elle exclut les strikes masqués dans le protocole à la date source et ceux qu’elle doit valoriser. Les séances effectivement utilisées sont antérieures de 1 à 6 jours. Pour le carnet sparse du 29 mai 2026 à 82 jours, deux groupes de 111 et 2 cibles utilisent des grilles distinctes du 28 mai. Chaque prix est exclu de sa propre grille, les deux jambes comprises. Il existe donc 1 313 ajustements pour 1 312 carnets. Il serait inexact d’attribuer à ce carnet une surface commune à tous ses strikes. Cette exception est isolée dans les sorties.
+
+Avec l’intensité choisie sur les paires de la date de départ, le moteur reconstruit la loi d’origine, applique la décomposition du rejeu avec informativité nulle et force de régime 0,8, puis met à jour le filtre des deux composantes de Bass avec les milieux des futures TX disponibles dans l’ordre chronologique. Seules les dates postérieures au départ et antérieures ou égales à la valorisation entrent dans le chemin. Si Δ est le nombre de jours depuis la calibration et H le délai initial jusqu’à l’échéance, u = 96Δ / (96H − 1) et le facteur d’actualisation restant est D₀^(1−u). L’hypothèse d’horaire est celle du rejeu initial. Il s’agit d’une réévaluation conditionnelle. Le filtre ne reçoit aucune nouvelle option de la séance cible.
+
+## Trois lectures des scores mensuels
+
+- **matched** compare `Dupire_commun` et `Regime_recalibre`. Les deux calculs reçoivent les mêmes fourchettes, échéance, date d’origine et portage. Dupire V2 est réestimé échéance par échéance avec état initial vide et paramètres historiques conservés. Il n’emprunte pas d’information aux autres échéances de la séance. Les deux modèles ont des lois a priori différentes. Toutes les paires doivent permettre une inversion de volatilité. Pour les cas décalés, Dupire résout son EDP conditionnelle à partir du forward courant tandis que le filtre à régimes exploite le chemin des futures. Le maillage principal utilise 2 401 nœuds et 720 pas avec `--scale 4`. Le contrôle utilise 1 201 nœuds et 360 pas. Il s’agit d’une sensibilité numérique, pas d’une borne d’erreur.
+- **fixed** conserve chaque valeur de `Dupire_b3` et les 67 759 valeurs JCF 3 à paires observées dans `Regime_continuite`. Les 3 215 valeurs manquantes viennent des nouveaux ajustements. La série V2 historique conserve son information d’origine, différente de celle de la grille à régimes.
+- **refit** conserve `Dupire_b3` et confronte ces prix au recalcul intégral `Regime_recalibre`. Les colonnes strictes et disponibles de JCF 3 restent vides lorsque le protocole correspondant a échoué. Les prix synthétiques de JCF 3 ne sont jamais importés.
+
+Le champ `scope` distingue la grille stricte, les calibrations du jour qui incluent cette grille, les valorisations antérieures et la population totale. Pour une conclusion sur le modèle original sans aucun changement du masque, utiliser `strict`. La population `full` inclut un changement de protocole pour 479 carnets. Les expériences du supplément sont refaites avec leurs paramètres d’origine, y compris le cas de portage commun et les deux dates initiales du 7 octobre et du 4 novembre 2026. Elles sont évaluées séparément du mensuel.
+
+## Inférence et contrôles
+
+La cible est le milieu de la fourchette. Le gain vaut 100 × (1 − RMSE Dupire / RMSE régimes). Le bootstrap circulaire apparié rééchantillonne conjointement toutes les cotations et maturités de chaque date éligible. On utilise 12 000 réplications, graine 7761918, blocs de 10, 20 et 40 dates. Les intervalles à 95 % sont les quantiles empiriques à 2,5 % et 97,5 %. Les intervalles de Bonferroni à quatre comparaisons concernent deux méthodes de comparaison et deux protocoles au sein d’un périmètre. La correction à douze inclut les trois périmètres, pour une longueur de bloc donnée. Aucune ne couvre le choix a posteriori du protocole, ni les trois longueurs réunies. Les règles ont été élaborées après consultation du benchmark JCF 3. Les résultats sont exploratoires.
+
+La commande `verify` vérifie les empreintes, retrouve les bornes des deux jambes dans l’extrait d’origine, recompte les paires autorisées, réestime le portage et contrôle les plis et la chronologie. Elle réévalue les lois à intensités sélectionnées, compare les sorties enregistrées avec les références JCF 3 et refait les RMSE, gains et intervalles avec un second calcul. L’option `--quick` désactive seulement la nouvelle résolution des lois mensuelles. Pour recalculer la sélection des intensités, les prévisions Dupire et les épisodes depuis les données, utiliser `study` dans un nouveau dossier.

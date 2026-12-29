@@ -1,0 +1,32 @@
+{
+ "SVI_hist_plus": {
+  "books": 1319,
+  "failures": 0,
+  "final_limits": 0,
+  "attempts_at_limit": 2,
+  "on_bound": 401,
+  "max_scaled_gradient": 2.6072331535589017e-06,
+  "old_limit": 4,
+  "recovered": 4,
+  "worse_cost": 0
+ },
+ "SVI_plus": {
+  "books": 1319,
+  "failures": 0,
+  "final_limits": 0,
+  "attempts_at_limit": 369,
+  "on_bound": 1008,
+  "max_scaled_gradient": 0.0001036466399861773,
+  "old_limit": 350,
+  "recovered": 350,
+  "worse_cost": 0
+ },
+ "SVI_reg": {
+  "books": 595,
+  "failures": 0,
+  "final_limits": 0,
+  "attempts_at_limit": 11,
+  "on_bound": 98,
+  "max_scaled_gradient": 3.2692180312436196e-06
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "source": "1d428a43093ab6e4e6ca9ae359c53765cd4af0d6c21002da3748bfa88d880538",
+ "passage": "01cu-1",
+ "device": "cuda",
+ "gpu_id": 0,
+ "scale": 4,
+ "software": {
+  "python": "3.12.10",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "scipy": "1.17.0",
+  "engine": "5453c6809fe3908ad162ea6825c62ce3bd7ab1a92d9becafc3fb83fe45ef88f5",
+  "code": "40479c67e562dfb4fef61e500c60e3584e22858e4e0f6e19a5d7ad80baac0be0"
+ }
+}

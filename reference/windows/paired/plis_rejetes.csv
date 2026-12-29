@@ -1,0 +1,26 @@
+case,date,days,strike,strength,reason
+sparse,20251015,35,27500.0,0.0,Common midpoint adjustment needs 1.28548 half-widths on this grid.
+sparse,20251015,35,27500.0,0.5,Common midpoint adjustment needs 1.28548 half-widths on this grid.
+sparse,20251015,35,27500.0,1.0,Common midpoint adjustment needs 1.28548 half-widths on this grid.
+sparse,20251015,35,27500.0,1.5,Common midpoint adjustment needs 1.28548 half-widths on this grid.
+sparse,20251015,35,27500.0,2.0,Common midpoint adjustment needs 1.28548 half-widths on this grid.
+sparse,20251015,35,27800.0,0.0,Common midpoint adjustment needs 1.35714 half-widths on this grid.
+sparse,20251015,35,27800.0,0.5,Common midpoint adjustment needs 1.35714 half-widths on this grid.
+sparse,20251015,35,27800.0,1.0,Common midpoint adjustment needs 1.35714 half-widths on this grid.
+sparse,20251015,35,27800.0,1.5,Common midpoint adjustment needs 1.35714 half-widths on this grid.
+sparse,20251015,35,27800.0,2.0,Common midpoint adjustment needs 1.35714 half-widths on this grid.
+sparse,20260902,14,46200.0,0.0,Common midpoint adjustment needs 4.96207 half-widths on this grid.
+sparse,20260902,14,46200.0,0.5,Common midpoint adjustment needs 4.96207 half-widths on this grid.
+sparse,20260902,14,46200.0,1.0,Common midpoint adjustment needs 4.96208 half-widths on this grid.
+sparse,20260902,14,46200.0,1.5,Common midpoint adjustment needs 4.96209 half-widths on this grid.
+sparse,20260902,14,46200.0,2.0,Common midpoint adjustment needs 4.9621 half-widths on this grid.
+sparse,20260917,34,46900.0,0.0,Common midpoint adjustment needs 1.95523 half-widths on this grid.
+sparse,20260917,34,46900.0,0.5,Common midpoint adjustment needs 1.95523 half-widths on this grid.
+sparse,20260917,34,46900.0,1.0,Common midpoint adjustment needs 1.95523 half-widths on this grid.
+sparse,20260917,34,46900.0,1.5,Common midpoint adjustment needs 1.95523 half-widths on this grid.
+sparse,20260917,34,46900.0,2.0,Common midpoint adjustment needs 1.95523 half-widths on this grid.
+sparse,20261209,7,37800.0,0.0,Common midpoint adjustment needs 1.49629 half-widths on this grid.
+sparse,20261209,7,37800.0,0.5,Common midpoint adjustment needs 1.49629 half-widths on this grid.
+sparse,20261209,7,37800.0,1.0,Common midpoint adjustment needs 1.49629 half-widths on this grid.
+sparse,20261209,7,37800.0,1.5,Common midpoint adjustment needs 1.49629 half-widths on this grid.
+sparse,20261209,7,37800.0,2.0,Common midpoint adjustment needs 1.49629 half-widths on this grid.

@@ -1,0 +1,16 @@
+{
+  "distributed": {
+    "noise": 0.7,
+    "length": 0.85,
+    "amplitude": 0.034,
+    "kernel": 0.225,
+    "ridge": 0.00025
+  },
+  "sparse": {
+    "noise": 0.28,
+    "length": 1.4,
+    "amplitude": 0.009,
+    "kernel": 0.135,
+    "ridge": 9e-06
+  }
+}

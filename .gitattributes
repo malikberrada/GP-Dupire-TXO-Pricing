@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.gz binary
+*.png binary
+*.svg text eol=lf
+src/better_dupire/data/** -text whitespace=cr-at-eol
+reference/** -text whitespace=cr-at-eol
+# Retain trailing lines from the identified upstream source files.
+research/benchmark/origin/*.py whitespace=-blank-at-eof

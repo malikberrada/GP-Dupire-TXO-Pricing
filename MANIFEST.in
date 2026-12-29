@@ -1,0 +1,7 @@
+include README.md build_install.py constraints-py312.txt DATA_NOTICE.md
+recursive-include src/better_dupire/native *.cpp *.cu
+recursive-include src/better_dupire/data *.csv *.json *.gz *.md
+recursive-include examples *.py *.csv
+global-exclude *.dll *.so *.pyc *.pyd
+include NOTICE.md CITATION.cff
+recursive-include tests *.py

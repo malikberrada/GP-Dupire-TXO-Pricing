@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite this software, the Git revision used and the market data sources in DATA_NOTICE.md."
+type: software
+title: "GP–Dupire: TXO Option Pricing with Convex-Ordered Laws"
+authors:
+  - family-names: Berrada
+    given-names: Abdelmalik
+repository-code: "https://github.com/malikberrada/GP-Dupire-TXO-Pricing"
+keywords:
+  - local volatility
+  - Gaussian processes
+  - option pricing
+  - convex order
+  - Taiwan index options
+  - CUDA

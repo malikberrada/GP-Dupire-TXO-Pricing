@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=70", "wheel", "ziglang==0.14.1; sys_platform == 'win32'"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "better-dupire"
+version = "1.0.0"
+description = "Local volatility from convex-ordered laws and observable regime signals, with TXO pricing tests"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.12,<2", "pandas>=2.2,<4", "quadprog>=0.1.13,<0.2", "threadpoolctl>=3.2", "tqdm>=4.66"]
+[project.optional-dependencies]
+cuda = ["nvidia-cuda-nvrtc-cu12==12.8.93"]
+bench = ["QuantLib==1.44.1"]
+test = ["pytest>=8"]
+[project.scripts]
+better-dupire = "better_dupire.cli:main"
+[tool.setuptools.packages.find]
+where=["src"]
+namespaces=false
+[tool.setuptools.package-data]
+better_dupire=["native/*.cu", "native/*.cpp", "data/*.gz", "data/*.json", "data/*.csv", "data/*.md"]
+
+[project.urls]
+Repository = "https://github.com/malikberrada/GP-Dupire-TXO-Pricing"
+Documentation = "https://github.com/malikberrada/GP-Dupire-TXO-Pricing/tree/main/docs"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "research/benchmark/tests", "research/paired"]

@@ -1,0 +1,31 @@
+{
+ "device": {
+  "device": "NVIDIA GeForce RTX 3090",
+  "basis_max": 4.40619762898109e-16,
+  "total_std_max": 1.1934897514720433e-15,
+  "field_max": 1.7763568394002505e-14
+ },
+ "models": [
+  "Regime_original",
+  "Regime_disponible",
+  "Regime_parite",
+  "Regime_complet"
+ ],
+ "supplemental_quotes": null,
+ "books": 1312,
+ "monthly": 70974,
+ "paper": 1120,
+ "later": 878,
+ "strict": 833,
+ "available": 1240,
+ "complete": 70974,
+ "drift_v2": 1.5006662579253316e-11,
+ "drift_original": {
+  "papier": 2.2737367544323206e-12,
+  "temporel": 1.3642420526593924e-11
+ },
+ "archive_match_1e5": true,
+ "sha_terminal": "80cc148f51d04a54790995de5a77031097732b16e2bbeb1ecbfb009e2459ff3a",
+ "sha_selection": "5c891e17a2378bbb4339a20cd6c3676c114e337cc757c4d91915fdd7adc2fa47",
+ "sha_predictions": "0c3d7ade7ed6f43979d4ca791eea15cb1729e1bb8533d7923f0ff1baeadbd8af"
+}

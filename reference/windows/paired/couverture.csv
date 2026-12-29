@@ -1,0 +1,12 @@
+case,route,books,prices,delay
+distributed,expanded,22,436,0
+distributed,strict,380,12135,0
+distributed,subset,1,49,0
+distributed,temporal,12,420,6
+distributed,visible,302,19634,0
+sparse,expanded,23,1467,0
+sparse,strict,453,28526,0
+sparse,subset,6,310,0
+sparse,temporal,7,420,3
+sparse,temporal_split,1,113,1
+sparse,visible,105,7464,0

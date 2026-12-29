@@ -1,0 +1,9 @@
+numpy==2.3.5
+scipy==1.17.0
+pandas==2.2.3
+tqdm==4.70.2
+quadprog==0.1.14
+threadpoolctl==3.6.0
+QuantLib==1.44.1
+nvidia-cuda-nvrtc-cu12==12.8.93
+pytest==9.2.0

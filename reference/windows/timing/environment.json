@@ -1,0 +1,36 @@
+{
+  "system": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "logical_cpus": 20,
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "quadprog": "0.1.14",
+    "QuantLib": "1.44.1",
+    "tqdm": "4.70.2",
+    "threadpoolctl": "3.6.0",
+    "nvidia-cuda-nvrtc-cu12": "12.8.93"
+  },
+  "gpu_id": 0,
+  "engines": {
+    "cpu": "cpu",
+    "cuda": "NVIDIA GeForce RTX 3090"
+  },
+  "workers": 8,
+  "repeat": 3,
+  "order": "cpu",
+  "devices": "both",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1,
+    "BLIS_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1,
+    "NUMEXPR_NUM_THREADS": 1,
+    "VECLIB_MAXIMUM_THREADS": 1
+  },
+  "pricing_tolerance": 1e-05,
+  "full_bootstrap": 3000,
+  "v2_bootstrap": 12000
+}

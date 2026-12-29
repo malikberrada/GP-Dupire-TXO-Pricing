@@ -49,7 +49,15 @@ Après une interruption du calcul, relance la même commande avec `--resume`. Le
 
 ## 4. Lire les résultats
 
-**Sur les options TXO, GP–Dupire V2 surpasse deux modèles de l’état de l’art, eSSVI et SANOS, en RMSE sur les prix masqués.** Quand seuls cinq strikes proches du forward sont visibles, la RMSE baisse de **54,40 % face à eSSVI** et de **55,48 % face à SANOS**. Quand les strikes visibles sont répartis sur le smile, les gains atteignent respectivement **27,79 %** et **6,30 %**. Les [intervalles de confiance ajustés](../README.md#same-session-reconstruction) couvrent les quatre comparaisons sur le panel TXO de 2025–2026.
+La [comparaison avec l’état de l’art](../README.md#state-of-the-art-comparison) inclut eSSVI, SANOS et le [modèle à régimes original d’Abdelmalik Berrada](https://doi.org/10.2139/ssrn.7761918). **GP–Dupire V2 obtient une RMSE plus faible que chacun de ces trois modèles dans les deux protocoles TXO.**
+
+| Réduction de la RMSE de GP–Dupire V2 | Distributed | Sparse |
+|---|---:|---:|
+| Face à eSSVI, sur l’ensemble des prix masqués | 27,79 % | 54,40 % |
+| Face à SANOS, sur l’ensemble des prix masqués | 6,30 % | 55,48 % |
+| Face au modèle à régimes de Berrada, sur les paires strictes | 6,02 % | 66,12 % |
+
+Les deux premières lignes utilisent la V2 chronologique. Pour la troisième, on réestime la V2 par échéance sur les mêmes paires call–put et avec le même portage que le modèle à régimes. Ce protocole strict couvre 833 carnets et 40 661 prix masqués. Chaque gain se lit sur son propre échantillon.
 
 | Fichier sous `runs/full` | Lecture |
 |---|---|

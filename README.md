@@ -2,7 +2,7 @@
 
 GP–Dupire V2 estimates a local volatility surface from a subset of Taiwan index option (TXO) quotes. It fits a Gaussian process (GP) to the visible quotes, projects prices onto convex-ordered probability laws and applies Dupire’s formula.
 
-The study compares prices at [held-out strikes](#same-session-reconstruction) with those from a raw GP, SVI, eSSVI, SANOS and the [original regime model](https://doi.org/10.2139/ssrn.7761918).
+The study tests how accurately the model prices [held-out strikes](#same-session-reconstruction) when visible quotes span the smile or cover only five strikes near the forward. A separate [matched comparison](#comparison-on-common-callput-pairs) gives both models the same observed call–put pairs and carry.
 
 [Guide en français](docs/DEMARRAGE.fr.md) · [Methods](docs/METHOD.md) · [Linux validation](docs/VALIDATION.md) · [Reproduction guide](docs/REPRODUCIBILITY.md) · [Reference outputs](reference/README.md) · [Data and attribution](DATA_NOTICE.md)
 
@@ -46,9 +46,23 @@ To resume, repeat the same fit command with `--resume`. Keep the original parame
 
 The monthly test spans **2 January 2025 to 22 December 2026**. Errors are in index points against quote midpoints. Distributed sampling exposes strikes across the smile. Sparse sampling exposes five near the forward. The two masks overlap, so their RMSEs stay separate.
 
-### Same-session reconstruction
+### State-of-the-art comparison
 
-**GP–Dupire V2 outperforms two state-of-the-art benchmarks, eSSVI and SANOS, on held-out TXO strikes under both sampling protocols.** With only five strikes visible near the forward, V2 reduces pricing RMSE by **54.40% versus eSSVI** and **55.48% versus SANOS**.
+**GP–Dupire V2 outperforms eSSVI, SANOS and [Abdelmalik Berrada’s original regime model](https://doi.org/10.2139/ssrn.7761918) on both TXO tests as measured by pricing RMSE.** The table reports RMSE reductions against each model, with adjusted confidence intervals in brackets.
+
+| Benchmark | Evaluation sample | Distributed | Sparse |
+|---|---|---:|---:|
+| [eSSVI](https://www.risk.net/journal-of-computational-finance/6555351/the-extended-ssvi-volatility-surface) | Full monthly masks | 27.79% [15.93%, 43.13%] | 54.40% [41.37%, 61.85%] |
+| [SANOS](https://arxiv.org/abs/2601.11209) | Full monthly masks | 6.30% [3.68%, 10.61%] | 55.48% [45.69%, 65.27%] |
+| [Berrada’s original regime model](https://doi.org/10.2139/ssrn.7761918) | Strict, matched call–put pairs | 6.02% [1.38%, 12.75%] | 66.12% [48.75%, 73.80%] |
+
+The first two rows use chronological V2 on 32,674 distributed and 38,300 sparse targets. The regime comparison refits V2 by expiry on the 12,135 distributed and 28,526 sparse targets eligible under the strict protocol. Each gain measures improvement within its own sample.
+
+Both studies use 12,000 paired bootstrap draws of 20-date blocks. Bonferroni adjustments target 95% simultaneous coverage separately for the [four eSSVI and SANOS comparisons](research/audit/controle.py) and the [twelve regime comparisons](reference/windows/paired/intervalles.csv). All six lower bounds shown above remain positive with 10- and 40-date blocks.
+
+To verify the results, run `python reproduce.py verify --out runs/audit` with a new output directory. For eSSVI and SANOS, select `block=20` in `runs/audit/comparateurs.csv`. For the regime model, select `scope=strict`, `design=matched` and `block=20` in the [paired interval table](reference/windows/paired/intervalles.csv) and use the `lo_bonf12` and `hi_bonf12` columns.
+
+### Same-session reconstruction
 
 | Windows V2 and comparison fits | Distributed · 32,674 | Sparse · 38,300 |
 |---|---:|---:|
@@ -58,20 +72,11 @@ The monthly test spans **2 January 2025 to 22 December 2026**. Errors are in ind
 | eSSVI | 13.3415 | 49.3836 |
 | SANOS | 10.2815 | 50.5824 |
 
-**RMSE reduction against each benchmark** on the same held-out contracts, with adjusted confidence intervals in brackets.
-
-| Benchmark | Distributed | Sparse |
-|---|---:|---:|
-| [eSSVI](https://www.risk.net/journal-of-computational-finance/6555351/the-extended-ssvi-volatility-surface) | 27.79% [15.93%, 43.13%] | 54.40% [41.37%, 61.85%] |
-| [SANOS](https://arxiv.org/abs/2601.11209) | 6.30% [3.68%, 10.61%] | 55.48% [45.69%, 65.27%] |
-
-The [paired bootstrap](research/audit/controle.py) uses 12,000 draws of 20-date blocks with a Bonferroni adjustment targeting 95% simultaneous coverage across these four comparisons. All four lower bounds also remain positive with 10- and 40-date blocks. To reproduce the table, run `python reproduce.py verify --out runs/audit` in a fresh output directory and select `block=20` in `runs/audit/comparateurs.csv`.
-
 The sparse reduction versus the raw GP is **15.80%** (paired 95% interval **3.42% to 30.21%**). The distributed reduction is **0.25%** (−0.39% to 0.75%). The latter interval includes zero. The V2 projection removes the 49 distributed and 13 sparse convexity violations seen in the raw GP on the tested triples. [Scores and ablations](reference/windows/01cu-1/v2/) · [Comparator prices](reference/comparators/etude/)
 
 ### Comparison on common call–put pairs
 
-This experiment refits Dupire separately by expiry with a fresh state and the same pairs and carry as the regime engine. Its RMSEs differ from the chronological V2 estimates above. The strict subset is the direct comparison under the original mask.
+This experiment compares V2 with [Berrada’s original regime model](https://doi.org/10.2139/ssrn.7761918). It refits Dupire separately by expiry with a fresh state and the same pairs and carry as the regime engine. Its RMSEs differ from the chronological V2 estimates above. The strict subset is the direct comparison under the original mask.
 
 ![Paired RMSE reductions with simultaneous bootstrap intervals for strict, same-day and all-route comparisons](docs/matched.svg)
 
